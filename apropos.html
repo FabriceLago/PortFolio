@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>À propos — Fabrice LAGO</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,700;1,9..144,900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+
+/* ═══════════════════════════════════════
+   PAGE HEADER — fond noir
+═══════════════════════════════════════ */
+
+.page-header {
+  background: #0D0C0A;
+  padding: 124px 4vw 5rem;
+  position: relative; overflow: hidden;
+  min-height: 48vh;
+}
+
+/* Lueur radiale subtile derrière le titre */
+
+.page-header::before {
+  content: '';
+  position: absolute; top: -20%; right: -5%;
+  width: 60vw; height: 150%;
+  background: radial-gradient(ellipse at 65% 50%, rgba(200,168,130,.07) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+
+.header-label {
+  font-size: .65rem; font-weight: 700; letter-spacing: .24em;
+  text-transform: uppercase; color: rgba(255,255,255,.35);
+  margin-bottom: .7rem; position: relative; z-index: 1;
+  display: flex; align-items: center; gap: 1rem;
+}
+
+/* Grand titre : "À propos de moi"
+   "À" blanc, "propos" italic sable, "de moi" blanc gras
+*/
+
+.page-header h1 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(4rem, 9vw, 7rem);
+  line-height: .9;
+  letter-spacing: -.04em;
+  position: relative; z-index: 1;
+}
+.h1-line { display: block; }
+.h1-a    { color: white; font-weight: 900; }
+.h1-propos { color: #C8A882; font-style: italic; font-weight: 700; }
+.h1-demoi  { color: white; font-weight: 900; }
+
+/* ═══════════════════════════════════════
+   SECTION PRINCIPALE (fond crème)
+   Layout : portrait gauche | texte droite
+═══════════════════════════════════════ */
+
+.about-main {
+  padding: 6rem 4vw 7rem;
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 7rem;
+  align-items: start;
+}
+
+/* ── Colonne gauche : portrait ── */
+.portrait-col {
+  position: sticky;
+  top: calc(68px + 2rem);
+}
+
+.portrait-frame {
+  position: relative;
+  max-width: 360px;
+}
+
+/* Cadre sombre avec initiales */
+.portrait-card {
+  width: 100%; aspect-ratio: 3/4;
+  background: #0D0C0A;
+  border-radius: 4px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+
+/* Initiales "FL" en filigrane */
+.portrait-initials {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(5rem, 14vw, 10rem);
+  font-weight: 900; font-style: italic;
+  color: rgba(200,168,130,.1);
+  user-select: none; letter-spacing: -.06em; line-height: 1;
+}
+
+/* Badge rouge "3+ ANS D'XP" en haut à droite */
+.portrait-badge {
+  position: absolute; top: 0; right: 0;
+  background: red;
+  color: white;
+  padding: .75rem 1rem;
+  border-radius: 0 4px 0 6px;
+  text-align: center; line-height: 1.2;
+}
+.badge-val {
+  font-family:'Fraunces', Georgia, serif; font-size: 1.6rem;
+  font-weight: 900; line-height: 1; display: block;
+}
+.badge-label {
+  font-size: .6rem; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; opacity: .85; display: block;
+  margin-top: .2rem;
+}
+
+/* Bouton télécharger CV sous le portrait */
+.cv-btn {
+  display: flex; align-items: center; justify-content: center; gap: .5rem;
+  margin-top: 1.5rem;
+  padding: .85rem 1.5rem;
+  border: 1.5px solid rgba(26,18,16,.2);
+  border-radius: 2px;
+  font-size: .78rem; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; color: #1A1714;
+  transition: all .25s;
+}
+.cv-btn:hover { border-color: red; color:red; background: rgba(204,27,27,.04); }
+
+/* ── Colonne droite : texte ── */
+
+
+/* "QUI SUIS-JE ?" */
+.about-label {
+  font-size: .65rem; font-weight: 700; letter-spacing: .22em;
+  text-transform: uppercase; color: red;
+  margin-bottom: 1.5rem;
+  display: flex; align-items: center; gap: .6rem;
+}
+.about-label::before {
+  content: ''; display: block; width: 20px; height: 2px;
+  background: red; border-radius: 99px;
+}
+
+/* Grande intro en italic */
+
+.about-intro {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+  font-style: italic; font-weight: 400;
+  line-height: 1.4; color: #1A1714;
+  margin-bottom: 2rem;
+  letter-spacing: -.01em;
+}
+.about-intro strong {
+  font-style: normal; font-weight: 900; color:red;
+}
+
+/* Paragraphes de corps */
+.about-body p {
+  font-size: .92rem; color: #6B6258;
+  line-height: 1.85; margin-bottom: 1.25rem;
+}
+.about-body p strong { font-weight: 600; color:#1A1714; }
+.about-body p:last-child { margin-bottom: 0; }
+
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     NAVIGATION
+═══════════════════════════════════════ -->
+
+<nav class="nav" id="nav">
+
+   <a href="#" class="nav-logo">
+          <span class="nav-logo-text">Fabrice <strong>LAGO</strong></span>
+  </a> 
+
+  <!-- Liens de navigation -->
+
+  <ul class="nav-links" id="nav-links">
+   <li><a href="index.html">Accueil</a></li>
+    <li><a href="projets.html">Projets</a></li>
+    <li><a href="competences.html">Compétences</a></li>
+    <li><a href="apropos.html">À propos</a></li>
+    <li><a href="contact.html" class="nav-cta">Contact</a></li>
+     
+
+  </ul>
+</nav> 
+
+<!-- ═══════════════════════════════════════
+     PAGE HEADER — noir
+═══════════════════════════════════════ -->
+
+<header class="page-header">
+
+  <!-- Titre sur 2 lignes -->
+   <h1>
+    <span class="h1-line">
+      <span class="h1-a">À </span><span class="h1-propos">propos</span>
+    </span>
+    <span class="h1-line h1-demoi">de moi</span>
+  </h1> 
+
+</header>
+
+<!-- ═══════════════════════════════════════
+     SECTION PRINCIPALE
+═══════════════════════════════════════ -->
+<section class="about-main">
+
+  <!-- ── Portrait ── -->
+  <div class="portrait-col rl">
+    <div class="portrait-frame">
+
+      <!-- Carte sombre avec initiales -->
+      <div class="portrait-card">
+        <span class="portrait-initials">FL</span>
+
+         <span class="avatar-initials"> <img src="voiture futuriste él.png"></span>
+
+
+        <!-- Badge expérience -->
+
+        <!-- <div class="portrait-badge">
+          <span class="badge-val">3+</span>
+          <span class="badge-label">ANS D'XP</span>
+        </div> -->
+      </div>
+
+      <!-- Bouton CV -->
+
+      <a href="#" class="cv-btn">⬇ Télécharger mon CV</a>
+
+    </div>
+  </div>
+
+  <!-- ── Texte ── -->
+  <div class="about-col">
+
+    <!-- Label -->
+    <p class="about-label reveal">Qui suis-je ?</p>
+
+    <!-- Grande intro -->
+    <p class="about-intro">
+      Je suis <strong>Fabrice LAGO</strong>, un créateur d'expériences
+      digitales passionné par la rencontre entre esthétique et fonctionnalité.
+    </p>
+
+    <!-- Corps -->
+    <div class="about-body ">
+      <p>
+        Basé en Belgique, je suis <strong>UX/UI Designer et Développeur Front End</strong>
+        passionné par la création de solutions innovantes et efficaces. Mon approche est
+        centrée sur l'utilisateur : je conçois des interfaces qui résolvent de vrais
+        problèmes tout en étant belles à regarder.
+      </p>
+      <p>
+        Je suis fasciné par l'intersection entre design et technologie. Chaque projet est
+        pour moi l'occasion de pousser les limites du possible, d'explorer de nouvelles
+        interactions et de créer des expériences mémorables.
+      </p>
+      <p>
+        Que ce soit pour une startup qui veut lancer son produit ou une entreprise qui
+        veut repenser son interface, j'apporte mon regard créatif, ma rigueur technique
+        et ma passion pour le design centré utilisateur.
+      </p>
+    </div>
+
+
+  </div>
+
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════ -->
+
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="nav-logo">Fabrice <span>LAGO</span></div>
+      <p>UX/UI Designer & Développeur Front End basé en Belgique . Disponible pour missions freelance.</p>
+      <div class="social-row" style="margin-top:1.5rem">
+        <a href="#" class="social-link">f</a>
+        <a href="#" class="social-link">in</a>
+        <a href="#" class="social-link">IG</a>
+        <a href="#" class="social-link">GIT</a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="projets.html">Projets</a></li>
+          <li><a href="competences.html">Compétences</a></li>
+          <li><a href="apropos.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">UX/UI Design</a></li>
+          <li><a href="#">Développement Web</a></li>
+          <li><a href="#">Design Système</a></li>
+          <li><a href="#">Prototypage</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Fabrice LAGO — Tous droits réservés</p>
+    <p style="color:rgba(255,255,255,.2)">Conçu & développé par Fabrice LAGO</p>
+  </div>
+</footer>
+
+</body>
+</html>

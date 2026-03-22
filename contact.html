@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact — Fabrice LAGO</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+<link rel="stylesheet" href="style.css">
+<style>
+
+/* CONTACT  */
+
+ html { font-size: 16px; scroll-behavior: smooth; } 
+
+.contact-section {
+  padding: 7rem 5vw 8rem;
+  display: grid; grid-template-columns: 44%  56%;
+  gap: 8rem; align-items: start;
+}
+
+/* LEFT: Info */
+
+
+.contact-info-intro {
+  font-family: 'Fraunces', Georgia, serif; font-size: clamp(1.3rem,2vw,1.7rem);
+  font-weight: 300; font-style: italic;
+  color: #1A1714; line-height: 1.4; margin-bottom: 2rem;
+}
+.contact-info-intro strong { font-weight: 900; font-style: normal; }
+
+.contact-info-body { font-size: .9rem; color: #6B6258; line-height: 1.8; margin-bottom: 3rem; }
+
+.contact-details { display: flex; flex-direction: column; gap: 1.25rem; margin-bottom: 3rem; }
+
+.contact-detail {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: white; border: 1px solid rgba(200,168,130,.35); border-radius: 4px;
+  transition: all .25s;
+}
+
+.contact-detail:hover { border-color: red; transform: translateX(6px); }
+
+.contact-detail-icon {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: rgba(204,27,27,.08);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; flex-shrink: 0;
+  color:red; border: 1px solid rgba(204,27,27,.15);
+}
+.contact-detail-text { flex: 1; min-width: 0; }
+
+.contact-detail-label { font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #6B6258; }
+
+.contact-detail-val { font-size: .9rem; font-weight: 600; color: #1A1714; word-break: break-all; }
+
+/* Social icons */
+
+.contact-socials { display: flex; gap: .75rem; }
+
+.contact-social {
+  width: 46px; height: 46px; border-radius: 4px;
+  border: 1.5px solidrgba(200,168,130,.35);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .9rem; font-weight: 700; color: #6B6258;
+  transition: all .25s;
+}
+.contact-social:hover { border-color: red; color: red; background: rgba(204,27,27,.04); transform: translateY(-4px); }
+
+
+/* droit: Form */
+
+.contact-form-wrap {
+  background:white; border: 1px solid rgba(200,168,130,.35);
+  border-radius: 4px; padding: 3rem;
+  box-shadow: 0 20px 60px rgba(0,0,0,.05);
+}
+.form-title { font-family: 'Fraunces', Georgia, serif; font-size: 1.5rem; font-weight: 900; color: #1A1714; margin-bottom: .5rem; }
+
+.form-sub { font-size: .875rem; color: #6B6258; margin-bottom: 2.5rem; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.form-field { margin-bottom: 1.5rem; }
+.form-field.full { grid-column: 1 / -1; }
+
+.form-label {
+  display: block; font-size: .75rem; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; color: #6B6258; margin-bottom: .5rem;
+}
+.form-input, .form-select, .form-textarea {
+  width: 100%; padding: .9rem 1rem;
+  background: #F8F4EF; border: 1.5px solid rgba(200,168,130,.35);
+  border-radius: 4px; font-family: 'Outfit', sans-serif; font-size: .9rem;
+  color: #1A1714; outline: none;
+  transition: border-color .25s, box-shadow .25s, background .25s;
+}
+
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: red;
+  box-shadow: 0 0 0 3px rgba(204,27,27,.08);
+  background: white;
+}
+.form-input::placeholder, .form-textarea::placeholder { color:rgba(200,168,130,.35); }
+
+.form-textarea { resize: vertical; min-height: 130px; }
+
+.form-select { appearance: none; cursor: none; }
+
+
+
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     NAVIGATION
+═══════════════════════════════════════ -->
+
+<nav class="nav" id="nav">
+
+   <a href="#" class="nav-logo">
+          <span class="nav-logo-text">Fabrice <strong>LAGO</strong></span>
+  </a> 
+
+  <!-- Liens de navigation -->
+
+  <ul class="nav-links" id="nav-links">
+   <li><a href="index.html">Accueil</a></li>
+    <li><a href="projets.html">Projets</a></li>
+    <li><a href="competences.html">Compétences</a></li>
+    <li><a href="apropos.html">À propos</a></li>
+    <li><a href="contact.html" class="nav-cta">Contact</a></li>
+     
+
+  </ul>
+</nav> 
+
+<section class="contact-section">
+
+  <!-- LEFT -->
+
+  <div class=" left "> 
+   
+     <div class="section-label">Me contacter</div>
+      <p class="contact-info-intro">
+        Parlons de votre <strong>prochain projet</strong> digital ensemble.
+      </p>
+    <p class="contact-info-body">
+      Je suis disponible pour des missions freelance, des collaborations à long 
+      terme ou simplement pour échanger sur un projet. N'hésitez pas à me contacter 
+      via le formulaire ou directement par email.
+    </p>
+
+    <div class="contact-details">
+
+      <div class="contact-detail">
+        <div class="contact-detail-icon">✉</div>
+        <div class="contact-detail-text">
+          <div class="contact-detail-label">Email</div>
+          <div class="contact-detail-val"> </div>
+        </div>
+      </div>
+      
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📱</div>
+        <div class="contact-detail-text">
+          <div class="contact-detail-label">Téléphone / WhatsApp</div>
+          <div class="contact-detail-val"> </div>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📍</div>
+        <div class="contact-detail-text">
+          <div class="contact-detail-label">Localisation</div>
+          <div class="contact-detail-val"> </div>
+        </div>
+      </div>
+
+
+      
+    </div>
+
+     </div>
+
+  <!-- droit: Form -->
+
+  <div class=" right">
+    <div class="contact-form-wrap">
+      <div class="form-title">Envoyez un message</div>
+      <div class="form-sub">Tous les champs marqués * sont obligatoires</div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label class="form-label">Nom complet *</label>
+          <input type="text" class="form-input" placeholder="entrer votre nom" id="f-name">
+        </div>
+        <div class="form-field">
+          <label class="form-label">Email *</label>
+          <input type="email" class="form-input" placeholder="entrer votre mail" id="f-email">
+        </div>
+        <div class="form-field">
+          <label class="form-label">Téléphone</label>
+          <input type="tel" class="form-input" placeholder="votre numero de tel" id="f-tel">
+        </div>
+        <div class="form-field">
+          <label class="form-label">Type de projet *</label>
+
+          <select class="form-select" id="f-type">
+            <option value="">Sélectionner...</option>
+            <option>UX/UI Design</option>
+            <option>Développement Web</option>
+            <option>Design & Développement</option>
+            <option>Consultation</option>
+            <option>Autre</option>
+          </select>
+
+        </div>
+
+        <div class="form-field full">
+          <label class="form-label">Sujet *</label>
+          <input type="text" class="form-input" placeholder="Votre sujet..." id="f-subject">
+        </div>
+
+        <div class="form-field full">
+          <label class="form-label">Votre message *</label>
+          <textarea class="form-textarea" placeholder="Décrivez votre projet, vos besoins, votre budget approximatif..." id="f-message"></textarea>
+        </div>
+
+      </div>
+
+<div class="d-grid gap-2">
+ <button type="button" class="btn btn-danger">ENvoyer</button>
+ 
+</div>
+
+      
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="nav-logo">Fabrice <span>LAGO</span></div>
+      <p>UX/UI Designer & Développeur Front End basé en Belgique . Disponible pour missions freelance.</p>
+      <div class="social-row" style="margin-top:1.5rem">
+        <a href="#" class="social-link">f</a>
+        <a href="#" class="social-link">in</a>
+        <a href="#" class="social-link">IG</a>
+        <a href="#" class="social-link">GIT</a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="projets.html">Projets</a></li>
+          <li><a href="competences.html">Compétences</a></li>
+          <li><a href="apropos.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">UX/UI Design</a></li>
+          <li><a href="#">Développement Web</a></li>
+          <li><a href="#">Design Système</a></li>
+          <li><a href="#">Prototypage</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Fabrice LAGO — Tous droits réservés</p>
+    <p style="color:rgba(255,255,255,.2)">Conçu & développé par Fabrice LAGO</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

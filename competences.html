@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compétences — Fabrice LAGO</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+
+/* ═══════════════════════════════════════
+   VARIABLES & RESET
+═══════════════════════════════════════ */
+
+body { font-family: 'Outfit', sans-serif; background: #F8F4EF; color: #1A1714; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+
+/* ═══════════════════════════════════════
+   PAGE HEADER — fond noir
+═══════════════════════════════════════ */
+
+.page-header {
+  background: #0D0C0A;
+  padding: 124px 4vw 5rem;
+  position: relative; overflow: hidden;
+  min-height: 48vh;
+}
+
+
+/* Label "EXPERTISES" */
+.header-label {
+  font-size: .65rem; font-weight: 700; letter-spacing: .24em;
+  text-transform: uppercase; color: #C8A882;
+  margin-bottom: 1.1rem; position: relative; z-index: 1;
+}
+
+/* Titre principal */
+.page-header h1 {
+  font-family:  'Fraunces', Georgia, serif;
+  font-size: clamp(3.8rem, 9vw, 6.5rem);
+  font-weight: 900; line-height: .9;
+  letter-spacing: -.04em; color: white;
+  position: relative; z-index: 1;
+}
+/* "Mes" en blanc normal, "Compétences" en italic sable */
+
+.page-header h1 em {
+  font-style: italic; font-weight: 700; color: #C8A882;
+}
+
+/* Sous-titre */
+.page-header p {
+  color: rgba(255,255,255,.3); font-size: .9rem; line-height: 1.8;
+  max-width: 380px; margin-top: 1.5rem;
+  position: relative; z-index: 1;
+}
+
+/* ═══════════════════════════════════════
+   SKILLS SECTION — fond crème
+═══════════════════════════════════════ */
+.skills-section {
+  background: #F8F4EF;
+  padding: 6.5rem 5vw 7.5rem;
+}
+
+/* Grille 2 colonnes : citation | barres */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.7fr;
+  gap: 7rem; align-items: start;
+}
+
+/* ── Citation (gauche) ── */
+
+
+.quote-label {
+  font-size: .62rem; font-weight: 700; letter-spacing: .22em;
+  text-transform: uppercase; color: red; margin-bottom: 1.4rem;
+}
+
+blockquote {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  font-style: italic; font-weight: 300;
+  line-height: 1.5; color: #1A1714;
+  border-left: 3px solid red;
+  padding-left: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+/* Texte rouge en gras dans la citation */
+blockquote strong {
+  font-style: normal; font-weight: 900; color: red;
+}
+
+.quote-body {
+  font-size: .9rem; color: #7A7269; line-height: 1.8; max-width: 400px;
+}
+
+/* ── Barres de compétences (droite) ── */
+
+
+/* Groupe (Design / Développement) */
+
+.bar-group { margin-bottom: 3.2rem; }
+.bar-group:last-child { margin-bottom: 0; }
+
+.bar-group-title {
+  font-size: .62rem; font-weight: 700; letter-spacing: .22em;
+  text-transform: uppercase; color: red;
+  margin-bottom: 1.8rem;
+  display: flex; align-items: center; gap: .8rem;
+}
+/* Ligne séparatrice après le titre de groupe */
+ 
+.bar-group-title::after {
+  content: ''; flex: 1; height: 1px;
+  background: rgba(200,168,130,.25);
+} 
+
+/* Ligne de barre individuelle */
+
+.bar-item { margin-bottom: 1.5rem; }
+.bar-item:last-child { margin-bottom: 0; }
+
+.bar-head {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: .5rem;
+}
+
+/* Nom de la compétence */
+.bar-name { font-size: .92rem; font-weight: 500; color: #1A1714; }
+
+/* Pourcentage en rouge bold */
+.bar-pct {
+  font-family: #F8F4EF; font-size: .85rem;
+  font-weight: 900; color: red; letter-spacing: -.01em;
+}
+
+/* Fond de la barre */
+ 
+.bar-bg {
+  height: 4px; background: rgba(200,168,130,.18);
+  border-radius: 99px; overflow: hidden;
+} 
+
+/* Remplissage — part de 0 et se remplit via JS */
+.bar-fill {
+  height: 100%; width: 0; border-radius: 99px;
+  background: linear-gradient(90deg, red 0%, #C8A882 100%);
+  transition: width 1.15s cubic-bezier(.4, 0, .2, 1);
+}
+
+
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     NAVIGATION
+═══════════════════════════════════════ -->
+
+<nav class="nav" id="nav">
+
+   <a href="#" class="nav-logo">
+          <span class="nav-logo-text">Fabrice <strong>LAGO</strong></span>
+  </a> 
+
+  <!-- Liens de navigation -->
+
+  <ul class="nav-links" id="nav-links">
+   <li><a href="index.html">Accueil</a></li>
+    <li><a href="projets.html">Projets</a></li>
+    <li><a href="competences.html">Compétences</a></li>
+    <li><a href="apropos.html">À propos</a></li>
+    <li><a href="contact.html" class="nav-cta">Contact</a></li>
+     
+
+  </ul>
+</nav> 
+
+<!-- ═══════════════════════════════════════
+     PAGE HEADER
+═══════════════════════════════════════ -->
+<header class="page-header">
+
+  <!-- Numéro décoratif flottant -->
+  <div class="deco-num">2</div>
+
+  <!-- Label -->
+  <p class="header-label">Expertises</p>
+
+  <!-- Titre -->
+  <h1>Mes <em>Compétences</em></h1>
+
+  <!-- Sous-titre -->
+  <p>
+    De la recherche utilisateur à l'intégration front end — un ensemble
+    de compétences pensées pour créer des expériences digitales mémorables.
+  </p>
+
+</header>
+
+<!-- ═══════════════════════════════════════
+     COMPÉTENCES
+═══════════════════════════════════════ -->
+<section class="skills-section">
+
+  <div class="skills-grid">
+
+    <!-- ── Colonne gauche : citation ── -->
+    <div class="col-quote">
+
+      <p class="quote-label ">Mon approche</p>
+
+      <blockquote >
+        "Le design n'est pas juste ce à quoi ça ressemble.
+        C'est aussi <strong>comment ça fonctionne.</strong>"
+      </blockquote>
+
+      <p class="quote-body ">
+        Je conçois des interfaces qui combinent esthétique et performance.
+        Chaque pixel est intentionnel, chaque interaction pensée pour l'utilisateur.
+      </p>
+
+    </div>
+
+    <!-- ── Colonne droite : barres ── -->
+    <div class="col-bars">
+
+      <!-- Groupe Design & Créativité -->
+      <div class="bar-group ">
+
+        <p class="bar-group-title">Design &amp; Créativité</p>
+
+        <div class="bar-item">
+          <div class="bar-head">
+            <span class="bar-name">UX/UI Design</span>
+            <span class="bar-pct">90%</span>
+          </div>
+          <div class="bar-bg">
+            <div class="bar-fill" data-w="90"></div>
+          </div>
+        </div>
+
+        <div class="bar-item">
+          <div class="bar-head">
+            <span class="bar-name">Figma</span>
+            <span class="bar-pct">88%</span>
+          </div>
+          <div class="bar-bg">
+            <div class="bar-fill" data-w="88"></div>
+          </div>
+        </div>
+
+        <div class="bar-item">
+          <div class="bar-head">
+            <span class="bar-name">Design System</span>
+            <span class="bar-pct">82%</span>
+          </div>
+          <div class="bar-bg">
+            <div class="bar-fill" data-w="82"></div>
+          </div>
+        </div>
+
+        <div class="bar-item">
+          <div class="bar-head">
+            <span class="bar-name">Prototypage</span>
+            <span class="bar-pct">85%</span>
+          </div>
+          <div class="bar-bg">
+            <div class="bar-fill" data-w="85"></div>
+          </div>
+        </div>
+
+      </div>
+     
+
+      <!-- Groupe Développement -->
+
+      <div class="bar-group">
+
+        <p class="bar-group-title">Développement</p>
+
+        <div class="bar-item">
+          <div class="bar-head">
+            <span class="bar-name">HTML / CSS</span>
+            <span class="bar-pct">92%</span>
+          </div>
+          <div class="bar-bg">
+            <div class="bar-fill" data-w="92"></div>
+          </div>
+        </div>
+
+        <div class="bar-item">
+          <div class="bar-head">
+            <span class="bar-name">JavaScript</span>
+            <span class="bar-pct">78%</span>
+          </div>
+          <div class="bar-bg">
+            <div class="bar-fill" data-w="78"></div>
+          </div>
+        </div>
+
+         <div class="bar-item">
+          <div class="bar-head">
+            <span class="bar-name">Git / GitHub</span>
+            <span class="bar-pct">75%</span>
+          </div>
+          <div class="bar-bg">
+            <div class="bar-fill" data-w="75"></div>
+          </div>
+        </div> 
+
+      </div>
+      
+    </div>
+    <!-- /col-bars -->
+
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="nav-logo">Fabrice <span>LAGO</span></div>
+      <p>UX/UI Designer & Développeur Front End basé en Belgique . Disponible pour missions freelance.</p>
+      <div class="social-row" style="margin-top:1.5rem">
+        <a href="#" class="social-link">f</a>
+        <a href="#" class="social-link">in</a>
+        <a href="#" class="social-link">IG</a>
+        <a href="#" class="social-link">GIT</a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="projets.html">Projets</a></li>
+          <li><a href="competences.html">Compétences</a></li>
+          <li><a href="apropos.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">UX/UI Design</a></li>
+          <li><a href="#">Développement Web</a></li>
+          <li><a href="#">Design Système</a></li>
+          <li><a href="#">Prototypage</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Fabrice LAGO — Tous droits réservés</p>
+    <p style="color:rgba(255,255,255,.2)">Conçu & développé par Fabrice LAGO</p>
+  </div>
+</footer>
+
+
+
+
+</body>
+</html>

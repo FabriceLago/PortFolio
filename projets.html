@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes Projets - Fabrice LAGO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+   
+   <style>    
+   
+
+
+ html { font-size: 16px; scroll-behavior: smooth; } 
+
+        /* Header */
+
+         header {
+            background: white;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid #141210;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }  
+
+      
+        /* Hero Section */
+
+        .hero {
+            background:  #1a1a1a;
+            color: white;
+            padding: 5rem 0 6rem;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 4rem;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 6rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            line-height: 1;
+        }
+
+        .hero-title .mes {
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .hero-title .projets {
+            color: #c9a961;
+            font-style: italic;
+        }
+
+        .hero-description {
+            color: #9a9a9a;
+            font-size: 1.05rem;
+            max-width: 700px;
+            line-height: 1.7;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 4rem 2rem;
+        }
+
+        .filters {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.8rem 1.75rem;
+            border: 1px solid #141210;
+            background: white;
+            color:  #8a8a8a;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .filter-btn:hover {
+            border-color: #2a2a2a;
+            color: #2a2a2a;
+        }
+
+        .filter-btn.active {
+            background: #1a1a1a;
+            color: white;
+            border-color: #1a1a1a;
+        }
+
+        /* Projects Grid */
+
+        .projects-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 4rem 6rem;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: white;
+            border: 1px solid #141210;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+        }
+
+        .project-image {
+            background: #1a1a1a;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-icon {
+            width: 100px;
+            height: 100px;
+            background: rgba(42, 42, 42, 0.8);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover .project-icon {
+            transform: scale(1.1);
+        }
+
+        .project-category {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #666;
+        }
+
+        .project-content {
+            padding: 2rem;
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        .project-tag {
+            padding: 0.4rem 1rem;
+            background: #f5f3ef;
+            border: 1px solid #141210;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: #8a8a8a;
+        }
+
+        .project-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2a2a2a;
+            line-height: 1.4;
+        }
+
+        .project-description {
+            color:  #8a8a8a;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-top: 0.75rem;
+        }
+
+        
+    </style>
+</head>
+
+
+<body>
+    <!-- Header -->
+    <header>
+        
+<nav class="nav" id="nav">
+
+   <a href="#" class="nav-logo">
+          <span class="nav-logo-text">Fabrice <strong>LAGO</strong></span>
+  </a> 
+
+  <!-- Liens de navigation -->
+
+  <ul class="nav-links" id="nav-links">
+   <li><a href="index.html">Accueil</a></li>
+    <li><a href="projets.html">Projets</a></li>
+    <li><a href="competences.html">Compétences</a></li>
+    <li><a href="apropos.html">À propos</a></li>
+    <li><a href="contact.html" class="nav-cta">Contact</a></li>
+     
+
+  </ul>
+</nav> 
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="mes">Mes</span> <span class="projets">Projets</span>
+            </h1>
+            <p class="hero-description">
+                Une sélection de réalisations en UX/UI Design et Développement Front End — projets à impact social et potentiel réel de marché.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- Filter Section -->
+
+    <section class="filter-section">
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">Tout voir</button>
+            <button class="filter-btn" data-filter="ux-ui">UX/UI Design</button>
+            <button class="filter-btn" data-filter="dev">Développement</button>
+            <button class="filter-btn" data-filter="apps">Applications</button>
+        </div>
+    </section>
+
+    <!-- Projects Grid -->
+      
+    <section class="projects-grid">
+
+       
+         <article class="project-card" data-category="ux-ui apps">
+            <div class="project-image">
+                <div class="project-icon">💰</div>
+                <div class="project-category"> Gestion</div>
+            </div>
+             <div class="project-content">
+                <div class="project-tags">
+                    <span class="project-tag">UX/UI</span>
+                   
+                </div>
+                <h2 class="project-title"> Gestion </h2>
+                
+            </div> 
+        </article>
+    </section>  
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="nav-logo">Fabrice <span>LAGO</span></div>
+      <p>UX/UI Designer & Développeur Front End basé en Belgique . Disponible pour missions freelance.</p>
+      <div class="social-row" style="margin-top:1.5rem">
+        <a href="#" class="social-link">f</a>
+        <a href="#" class="social-link">in</a>
+        <a href="#" class="social-link">IG</a>
+        <a href="#" class="social-link">GIT</a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="projets.html">Projets</a></li>
+          <li><a href="competences.html">Compétences</a></li>
+          <li><a href="apropos.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">UX/UI Design</a></li>
+          <li><a href="#">Développement Web</a></li>
+          <li><a href="#">Design Système</a></li>
+          <li><a href="#">Prototypage</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Fabrice LAGO — Tous droits réservés</p>
+    <p style="color:rgba(255,255,255,.2)">Conçu & développé par Fabrice LAGO</p>
+  </div>
+</footer>
+
+</body>
+</html>
